@@ -17,34 +17,43 @@
 <body>
 <main>
 <h1>Liftoff Privacy Policy</h1>
-<p class="muted">Effective October 7, 2026</p>
+<p class="muted">Effective December 25, 2026</p>
 <div class="card">
-<p>Liftoff is an App Store Connect client for iOS developers. This policy explains what data the app handles and where it goes. In short: we do not run our own servers, we do not create accounts, and we do not sell or share your data for advertising.</p>
+<p>Liftoff is an App Store Connect client for iOS developers. This policy explains what data the app handles and where it goes. In short: your API keys never reach us, notifications go through a small server of ours that gets only what it needs to send them, we do not create accounts, and we do not sell or share your data for advertising.</p>
 
 <h2>Your App Store Connect API key</h2>
-<p>You connect Liftoff with your own App Store Connect API key. The key, its Key ID and Issuer ID, and the optional vendor number are stored only on your device, in the iOS Keychain. Liftoff uses the key to talk directly to Apple's App Store Connect API; the key and the data Apple returns (apps, builds, testers, reviews, sales and analytics) are not sent to us or to anyone else.</p>
+<p>You connect Liftoff with your own App Store Connect API key. The key, its Key ID and Issuer ID, and the optional vendor number are stored in the Keychain, which iCloud Keychain syncs between your own devices if you have it turned on. Liftoff uses the key to talk directly to Apple's App Store Connect API. The key is never sent to us or to anyone else. The data Apple returns (apps, builds, testers, reviews, sales and analytics) stays on your device, except for what you send to an AI feature and the app names and IDs used for notifications, both described below.</p>
+<p>If you connect Apple Ads to see search popularity, its credentials are kept in the Keychain in the same way and are used only to talk directly to Apple.</p>
+
+<h2>Notifications</h2>
+<p>Notifications are sent by our server, which runs on Google Cloud (Firebase). When you allow them, the server stores a random ID made for your device, its push token from Apple, and the ID and name of each app you get notifications for. Liftoff also adds a webhook to those apps in App Store Connect, so Apple tells our server when, for example, a review status changes. The server uses that message to send you the notification and does not store it.</p>
+<p>If you turn on Rank Alerts for an app, the server also stores the app's ID and name, the search terms you track for it in each country, and your time zone, so that it can check the App Store once a day and notify you in the morning. The ranks it finds are stored too, so the app can show them. Its requests to the App Store contain only the search term, the country or the app's ID.</p>
+<p>Turning notifications off for an app in Settings deletes that app's record and its webhook, and turning Rank Alerts off deletes the app's terms and ranks. Do this before you delete Liftoff or remove an account: otherwise the push token is deleted the next time a notification can't be delivered, but the record with the app's ID and name can remain until you ask us to delete it.</p>
 
 <h2>AI features</h2>
-<p>When you use an AI feature (translating or rewriting your App Store text, generating keywords, translating a review or drafting a reply), the text involved is sent to Google's Gemini models through Firebase AI Logic to produce the result. Google processes it under the <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>. Firebase App Check is used to verify that these requests come from the genuine app. Nothing is sent until you start an AI feature.</p>
+<p>When you use an AI feature (translating or rewriting your App Store text, generating keywords, translating a review, drafting a reply or asking the assistant), the text involved is sent to Google's Gemini models through Firebase AI Logic to produce the result. For the assistant, that is your question, the conversation so far and the App Store Connect data needed to answer it, such as sales figures, reviews or build details. Google processes it under the <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>. Firebase App Check is used to verify that these requests come from the genuine app. Nothing is sent until you start an AI feature. Assistant chats are kept only on your device.</p>
 
 <h2>Subscriptions</h2>
 <p>Liftoff Pro is sold through the App Store. Purchases are processed by Apple; we never see your payment details. Subscription status is managed by <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, which receives an anonymous app user ID, purchase and transaction information, and basic device information (such as the iOS version and store country) so that your subscription can be verified and restored.</p>
 
 <h2>Public App Store data</h2>
-<p>To convert sales into your chosen currency, the app downloads public exchange rates from open.er-api.com. To show an app's overall star rating, it reads the public App Store listing from Apple's iTunes Lookup service using only the app's ID. These requests contain no personal data.</p>
+<p>To convert sales into your chosen currency, the app downloads public exchange rates from open.er-api.com. To show star ratings, search ranks, search suggestions, top charts and competitors, it reads Apple's public App Store services using only app IDs, search terms and countries. These requests contain no personal data.</p>
+
+<h2>iCloud</h2>
+<p>The search terms you track, their rank history and keyword snapshots are synced between your devices through your private iCloud database. We have no access to it.</p>
 
 <h2>Feedback</h2>
 <p>Messages you send from Settings › Send Feedback, and our replies, are stored in Google Cloud Firestore (Firebase), together with the anonymous RevenueCat user ID that identifies your conversation and some context to help us answer: the app version, whether you subscribe, your device model and system version, your language, region and time zone, and how many App Store Connect accounts you've added (not which ones). Only the app on your device and the developer can read them. Don't include personal or confidential information you don't want us to have; to have a conversation deleted, ask in it.</p>
 
 <h2>Diagnostics</h2>
 <p>The app keeps a technical log on your device to help troubleshoot problems. It stays on the device unless you choose to share it.</p>
-<p>When the app crashes or runs into an error, a report is sent to <a href="https://firebase.google.com/support/privacy">Firebase Crashlytics</a> (Google) so we can fix it. A report contains technical details (device model, iOS and app version, the error and a short list of the screens and actions that led up to it), the anonymous RevenueCat user ID and whether you subscribe. It never contains your API key, your App Store Connect data, review texts or anything you typed.</p>
+<p>When the app crashes or runs into an error, a report is sent to <a href="https://firebase.google.com/support/privacy">Firebase Crashlytics</a> (Google) so we can fix it. A report contains technical details (device model, iOS and app version, the error and a short list of the screens and actions that led up to it), the anonymous RevenueCat user ID and whether you subscribe. It can include the App Store ID of the app you had open and the text of an error Apple's service returned. We never add your API key, sales figures or review texts to it.</p>
 
 <h2>Children</h2>
 <p>Liftoff is a tool for developers and is not directed at children.</p>
 
 <h2>Your choices</h2>
-<p>You can remove an account in Settings at any time, which deletes its key from the Keychain, and deleting the app removes all data stored on the device. Requests about subscription data held by RevenueCat can be sent to us and we will forward them.</p>
+<p>You can remove an account in Settings at any time, which deletes its key from the Keychain. Deleting the app removes the data stored in it; items in the Keychain can stay, so remove your accounts first. Data in iCloud can be deleted in the iOS settings for iCloud storage, and what our server keeps is described under Notifications. Requests about subscription data held by RevenueCat can be sent to us and we will forward them.</p>
 
 <h2>Changes and contact</h2>
 <p>We may update this policy; the effective date above will change when we do. Questions or requests: <a href="https://github.com/mark-osypenko/liftoff-legal/issues">open an issue</a>.</p>
